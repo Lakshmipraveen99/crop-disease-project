@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Disease Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🌱 CropCare AI</div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#how">How It Works</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+        <p class="tag">AI POWERED AGRICULTURE</p>
+
+        <h1>
+            Crop Disease<br>
+            <span>Identification</span>
+        </h1>
+
+        <p class="description">
+            Upload a crop leaf image and our computer vision
+            interface will demonstrate how a CNN-based system
+            can identify healthy or diseased crops.
+        </p>
+
+        <a href="#detector" class="start-btn">
+            Start Detection →
+        </a>
+    </div>
+
+    <div class="hero-card">
+        <div class="leaf-icon">🌿</div>
+
+        <h3>AI Disease Detection</h3>
+
+        <p>Computer Vision + Deep Learning</p>
+    </div>
+
+</section>
+
+<section class="detector" id="detector">
+
+    <div class="section-title">
+        <p class="tag">CROP ANALYZER</p>
+
+        <h2>Upload Leaf Image</h2>
+
+        <p>Select a clear image of a crop leaf for analysis.</p>
+    </div>
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="upload-card">
+
+        <div class="upload-area">
+
+            <div class="upload-icon">📷</div>
+
+            <h3>Upload Crop Leaf</h3>
+
+            <p>JPG, JPEG or PNG</p>
+
+            <input
+                type="file"
+                name="leaf_image"
+                accept="image/*"
+                required
+            >
+
+        </div>
+
+        <button type="submit">
+            🔍 Analyze Leaf
+        </button>
+
+    </form>
+
+    {% if error %}
+    <div class="error">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    {% if prediction %}
+
+    <div class="result-card">
+
+        <div class="result-image">
+            <img src="{{ image_path }}" alt="Uploaded crop leaf">
+        </div>
+
+        <div class="result-info">
+
+            <p class="tag">ANALYSIS RESULT</p>
+
+            <h2>{{ prediction }}</h2>
+
+            <div class="confidence">
+                <span>Confidence</span>
+                <strong>{{ confidence }}%</strong>
+            </div>
+
+            <div class="progress">
+                <div style="width: {{ confidence }}%;"></div>
+            </div>
+
+            <div class="guidance">
+
+                <h3>💡 Basic Guidance</h3>
+
+                <p>{{ guidance }}</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+<section class="how" id="how">
+
+    <div class="section-title">
+
+        <p class="tag">SYSTEM WORKFLOW</p>
+
+        <h2>How It Works</h2>
+
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+            <span>01</span>
+            <h3>Upload</h3>
+            <p>Upload a crop leaf image.</p>
+        </div>
+
+        <div class="step">
+            <span>02</span>
+            <h3>Preprocess</h3>
+            <p>Resize and normalize the image.</p>
+        </div>
+
+        <div class="step">
+            <span>03</span>
+            <h3>CNN Analysis</h3>
+            <p>The model extracts visual features.</p>
+        </div>
+
+        <div class="step">
+            <span>04</span>
+            <h3>Prediction</h3>
+            <p>Display disease and confidence.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="about" id="about">
+
+    <p class="tag">PROJECT</p>
+
+    <h2>Crop Disease Identification</h2>
+
+    <p>
+        This project demonstrates a computer-vision and
+        deep-learning pipeline for identifying crop diseases
+        from leaf images.
+    </p>
+
+    <div class="crops">
+        <span>🍅 Tomato</span>
+        <span>🥔 Potato</span>
+        <span>🌽 Corn</span>
+    </div>
+
+</section>
+
+<footer>
+
+    <p>
+        CropCare AI • Mini Project CSE7102 • Review–1
+    </p>
+
+</footer>
+
+</body>
+</html>
